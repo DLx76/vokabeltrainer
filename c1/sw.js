@@ -1,5 +1,5 @@
 // Vokabeltrainer – Service Worker
-const VERSION = '3.3.0';
+const VERSION = '3.4.0';
 const CACHE = 'vt-c1-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 

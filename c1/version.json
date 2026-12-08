@@ -1,9 +1,10 @@
 {
- "version": "3.3.0",
- "datum": "2026-11-20",
+ "version": "3.4.0",
+ "datum": "2026-12-08",
  "neu": [
-  "Update-Hinweis: Neue Versionen werden gemeldet, du entscheidest mit „Jetzt aktualisieren“ oder „Später“.",
-  "Neuer Knopf unter ⚙️ Mehr: „Nach neuer Version suchen“.",
-  "Kleinere Verbesserungen bei Meldungen ohne Internetverbindung."
+  "Neu: Lektionen – kurze Grammatik-Einheiten mit Beispielen zum Anhören und typischen Fehlern (Reiter „📖 Lektionen“).",
+  "Jede Lektion bringt Übungskarten mit, die nach „Karten aktivieren“ im normalen Training laufen.",
+  "Auf der Kartenrückseite: Knopf „📖 Vertiefung“ zur passenden Lektion.",
+  "Nach zwei Fehlern in Folge schlägt die App die passende Lektion vor."
  ]
 }
