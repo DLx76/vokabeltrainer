@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Deutsch 5 – Knifflige Verben</title>
+<style>
+:root{--primary:#f59e0b;--primary-text:#1f1300;--accent:#fcd34d;--success:#10b981;--error:#ef4444;--bg:#0f172a;--card:#1e293b;--card2:#172033;--text:#f8fafc;--muted:#94a3b8;--border:#334155}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 8px);height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+button{font-family:inherit}
+.container{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin:0 auto;min-height:0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-shrink:0}
+h1{font-size:1.1rem;margin:0;color:var(--accent)}
+.stars{font-weight:700;color:var(--accent)}
+.hidden{display:none!important}
+.nav-tabs{display:flex;gap:6px;margin-bottom:8px;flex-shrink:0}
+.tab-btn{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);border-radius:10px;padding:8px 4px;font-size:.9rem;font-weight:600;cursor:pointer}
+.tab-btn.active{background:rgba(255,255,255,.12);color:var(--text);border-color:var(--primary)}
+.view{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;padding-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:10px}
+.small{font-size:.85rem;color:var(--muted);line-height:1.45}
+.btn{background:var(--primary);color:var(--primary-text);border:none;border-radius:12px;padding:14px 10px;font-size:1.05rem;font-weight:700;cursor:pointer;width:100%;text-align:center}
+.btn-ghost{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.mini-btn{background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 10px;font-size:.82rem;cursor:pointer}
+.mini-btn.on{background:var(--primary);color:var(--primary-text);border-color:var(--primary);font-weight:700}
+input{width:100%;background:#0b1222;border:2px solid var(--border);color:var(--text);border-radius:10px;padding:10px;font-size:18px;font-family:inherit;min-width:0}
+input:focus{outline:none;border-color:var(--accent)}
+input.good{border-color:var(--success);background:rgba(16,185,129,.12)}
+input.bad{border-color:var(--error);background:rgba(239,68,68,.12)}
+.meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+.progress{height:6px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.progress>div{height:100%;background:var(--primary);transition:width .3s}
+.inf-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.inf{font-size:2rem;font-weight:800;text-align:center;margin:2px 0 10px;color:var(--accent)}
+.form{margin-bottom:10px}
+.form-head{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.form-line{display:flex;align-items:center;gap:8px}
+.pron{font-size:1.1rem;font-weight:700;min-width:30px}
+.aux{display:flex;gap:4px}
+.aux button{background:rgba(255,255,255,.07);border:2px solid var(--border);color:var(--text);border-radius:10px;padding:9px 10px;font-size:1rem;font-weight:700;cursor:pointer}
+.aux button.on{border-color:var(--accent);background:rgba(252,211,77,.15)}
+.aux button.good{border-color:var(--success);background:rgba(16,185,129,.18)}
+.aux button.bad{border-color:var(--error);background:rgba(239,68,68,.18)}
+.fix{font-size:.9rem;margin-top:4px;color:#6ee7b7}
+.fix.badfix{color:#fca5a5}
+.tools{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 8px}
+.feedback{text-align:center;font-weight:800;font-size:1.15rem;margin:6px 0}
+.feedback.good{color:#34d399}.feedback.bad{color:#f87171}
+.tip{background:rgba(252,211,77,.1);border:1px solid rgba(252,211,77,.4);border-radius:12px;padding:8px 10px;font-size:.88rem;margin-bottom:8px;line-height:1.4}
+.list-item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.list-item.on{border-color:var(--primary)}
+.check{width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem}
+.list-item.on .check{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}
+.li-main{flex:1;min-width:0}
+.li-inf{font-weight:700}
+.li-forms{font-size:.82rem;color:var(--muted)}
+.box{font-size:.85rem;white-space:nowrap}
+.toolbar{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.toolbar input{flex:1;font-size:16px;padding:8px}
+.big-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:10px}
+.big-stats div{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:8px 4px}
+.big-stats b{display:block;font-size:1.3rem;color:var(--accent)}
+.big-stats span{font-size:.68rem;color:var(--muted);text-transform:uppercase}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;width:100%;max-width:420px}
+.modal-box h3{margin:0 0 8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#334155;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center;z-index:60}
+#toast.show{opacity:1}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+td,th{padding:5px 4px;border-bottom:1px solid var(--border);text-align:left}
+.done{text-align:center;padding:10px 0}
+.done .big{font-size:3rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <header><h1>✏️ Knifflige Verben</h1><span class="stars" id="star-count">⭐ 0</span></header>
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="train">Üben</button>
+    <button class="tab-btn" data-tab="list">Verben</button>
+    <button class="tab-btn" data-tab="more">Mehr</button>
+  </div>
+
+  <!-- Üben -->
+  <div class="view" id="view-train">
+    <div id="start">
+      <div class="card">
+        <div style="font-size:1.15rem;font-weight:800;margin-bottom:6px">So geht's 🦉</div>
+        <div class="small" style="color:var(--text)">
+          Knifflige Verben ändern sich, wenn sie in einer anderen Zeit stehen: aus <b>schwimmen</b> wird <b>er schwamm</b>. Mit „-te“ klappt das bei diesen Verben nicht – <i>er schwimmte</i> gibt es nicht!<br><br>
+          Oben steht das Verb in der <b>Grundform (Infinitiv)</b>. Du schreibst darunter:<br>
+          📍 <b>Präsens</b> – was jetzt passiert: <i>du schwimmst</i><br>
+          📜 <b>Präteritum</b> – die Erzählzeit: <i>er schwamm</i><br>
+          ✅ <b>Perfekt</b> – mit <b>hat</b> oder <b>ist</b>: <i>er ist geschwommen</i><br><br>
+          Für jedes Verb, das ganz richtig ist, bekommst du einen ⭐.
+        </div>
+      </div>
+      <div class="big-stats">
+        <div><b id="st-active">0</b><span>zum Üben</span></div>
+        <div><b id="st-sure">0</b><span>sitzen sicher</span></div>
+        <div><b id="st-today">0</b><span>⭐ heute</span></div>
+      </div>
+      <div class="card">
+        <div class="form-head">Wie viele Verben pro Runde?</div>
+        <div class="row" id="round-size" style="margin-bottom:12px">
+          <button class="mini-btn" data-n="5" style="flex:1">5</button>
+          <button class="mini-btn" data-n="10" style="flex:1">10</button>
+          <button class="mini-btn" data-n="15" style="flex:1">15</button>
+        </div>
+        <button class="btn" id="btn-start">Los geht's! 🚀</button>
+        <div class="small" style="margin-top:8px;text-align:center">Welche Verben drankommen, stellst du unter „Verben“ ein.</div>
+      </div>
+    </div>
+
+    <div id="quiz" class="hidden">
+      <div class="meta"><span id="q-pos"></span><span id="q-box"></span></div>
+      <div class="progress"><div id="q-bar"></div></div>
+      <div class="card">
+        <div class="inf-label">Infinitiv</div>
+        <div class="inf" id="q-inf"></div>
+        <div class="form">
+          <div class="form-head">📍 Präsens</div>
+          <div class="form-line"><span class="pron" id="p-pr"></span><input id="a-pr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></div>
+          <div class="fix hidden" id="f-pr"></div>
+        </div>
+        <div class="form">
+          <div class="form-head">📜 Präteritum</div>
+          <div class="form-line"><span class="pron" id="p-pt"></span><input id="a-pt" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></div>
+          <div class="fix hidden" id="f-pt"></div>
+        </div>
+        <div class="form">
+          <div class="form-head">✅ Perfekt</div>
+          <div class="form-line"><span class="pron" id="p-pf"></span>
+            <div class="aux"><button id="aux-hat" type="button">hat</button><button id="aux-ist" type="button">ist</button></div>
+            <input id="a-pf" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
+          <div class="fix hidden" id="f-pf"></div>
+        </div>
+        <div class="tools"><button class="mini-btn" id="btn-sz" type="button">ß einfügen</button></div>
+        <div class="feedback hidden" id="q-feedback"></div>
+        <div class="tip hidden" id="q-tip"></div>
+        <button class="btn" id="btn-check">Prüfen</button>
+        <button class="btn hidden" id="btn-next">Weiter ➜</button>
+      </div>
+      <button class="mini-btn" id="btn-quit" style="align-self:center">Runde beenden</button>
+    </div>
+
+    <div id="done" class="hidden">
+      <div class="card done">
+        <div class="big" id="d-emoji">🌟</div>
+        <div style="font-size:1.3rem;font-weight:800;margin:6px 0" id="d-title"></div>
+        <div class="small" id="d-text"></div>
+      </div>
+      <div class="card hidden" id="d-wrong-card">
+        <div class="form-head">Diese Verben üben wir noch mal:</div>
+        <table id="d-wrong"></table>
+      </div>
+      <button class="btn" id="btn-again">Neue Runde</button>
+    </div>
+  </div>
+
+  <!-- Verbenliste -->
+  <div class="view hidden" id="view-list">
+    <div class="toolbar">
+      <input id="search" placeholder="Suchen …">
+      <button class="mini-btn" id="all-on">Alle an</button>
+      <button class="mini-btn" id="all-off">Alle aus</button>
+    </div>
+    <div class="small" style="margin-bottom:8px">Antippen = an/aus. Nur angehakte Verben kommen beim Üben dran. 🌱 neu · 🌿 übt noch · 🌳 sitzt sicher</div>
+    <div id="list"></div>
+  </div>
+
+  <!-- Mehr -->
+  <div class="view hidden" id="view-more">
+    <div class="card">
+      <div class="form-head">Mein Fortschritt</div>
+      <div class="small" id="more-stats"></div>
+    </div>
+    <div class="card stack">
+      <div class="form-head">App</div>
+      <div class="small">Version <span id="ver"></span> · läuft ohne Internet · der Lernstand bleibt nur auf diesem Handy.</div>
+      <button class="btn btn-ghost" id="btn-check-update">Nach neuer Version suchen</button>
+      <button class="btn btn-ghost" id="btn-reset">Lernstand zurücksetzen</button>
+    </div>
+    <div class="card small">
+      Die Formen und Bezeichnungen (Infinitiv, Präsens, Präteritum, Perfekt) sind so wie in der Tabelle „Knifflige Verben“ im Deutschbuch. Bei <i>sitzen</i> und <i>stehen</i> sind <b>hat</b> und <b>ist</b> beide richtig.
+    </div>
+  </div>
+</div>
+
+<div id="upd" class="modal hidden">
+  <div class="modal-box">
+    <h3 id="upd-title">Neue Version verfügbar</h3>
+    <ul id="upd-list" class="small" style="padding-left:18px;margin:6px 0 10px;line-height:1.5"></ul>
+    <p class="small" style="margin:0 0 14px">✅ Dein Lernstand bleibt erhalten.</p>
+    <div class="stack">
+      <button class="btn" id="upd-now">Jetzt aktualisieren</button>
+      <button class="btn btn-ghost" id="upd-later">Später</button>
+    </div>
+  </div>
+</div>
+<div id="ask" class="modal hidden">
+  <div class="modal-box">
+    <p id="ask-text" style="margin:0 0 14px;line-height:1.4"></p>
+    <div class="row"><button class="btn btn-ghost" id="ask-no">Abbrechen</button><button class="btn" id="ask-yes">OK</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const CONFIG = {"appId": "deutsch5", "title": "Deutsch 5 – Knifflige Verben", "version": "1.0.1", "storagePrefix": "vt_d5_v1_"};
+const VERBS = [{"id": "befehlen", "inf": "befehlen", "prP": "du", "pr": "befiehlst", "ptP": "er", "pt": "befahl", "pfP": "er", "aux": ["hat"], "pf": "befohlen"}, {"id": "beginnen", "inf": "beginnen", "prP": "du", "pr": "beginnst", "ptP": "sie", "pt": "begann", "pfP": "sie", "aux": ["hat"], "pf": "begonnen"}, {"id": "beißen", "inf": "beißen", "prP": "du", "pr": "beißt", "ptP": "er", "pt": "biss", "pfP": "er", "aux": ["hat"], "pf": "gebissen"}, {"id": "bieten", "inf": "bieten", "prP": "du", "pr": "bietest", "ptP": "er", "pt": "bot", "pfP": "er", "aux": ["hat"], "pf": "geboten"}, {"id": "bitten", "inf": "bitten", "prP": "du", "pr": "bittest", "ptP": "sie", "pt": "bat", "pfP": "sie", "aux": ["hat"], "pf": "gebeten"}, {"id": "blasen", "inf": "blasen", "prP": "du", "pr": "bläst", "ptP": "er", "pt": "blies", "pfP": "er", "aux": ["hat"], "pf": "geblasen"}, {"id": "bleiben", "inf": "bleiben", "prP": "du", "pr": "bleibst", "ptP": "sie", "pt": "blieb", "pfP": "sie", "aux": ["ist"], "pf": "geblieben"}, {"id": "brechen", "inf": "brechen", "prP": "du", "pr": "brichst", "ptP": "sie", "pt": "brach", "pfP": "sie", "aux": ["hat"], "pf": "gebrochen"}, {"id": "brennen", "inf": "brennen", "prP": "du", "pr": "brennst", "ptP": "es", "pt": "brannte", "pfP": "es", "aux": ["hat"], "pf": "gebrannt"}, {"id": "bringen", "inf": "bringen", "prP": "du", "pr": "bringst", "ptP": "sie", "pt": "brachte", "pfP": "sie", "aux": ["hat"], "pf": "gebracht"}, {"id": "dürfen", "inf": "dürfen", "prP": "du", "pr": "darfst", "ptP": "er", "pt": "durfte", "pfP": "er", "aux": ["hat"], "pf": "gedurft"}, {"id": "einladen", "inf": "einladen", "prP": "du", "pr": "lädst ein", "ptP": "sie", "pt": "lud ein", "pfP": "sie", "aux": ["hat"], "pf": "eingeladen"}, {"id": "erschrecken", "inf": "erschrecken", "prP": "du", "pr": "erschrickst", "ptP": "er", "pt": "erschrak", "pfP": "er", "aux": ["ist"], "pf": "erschrocken"}, {"id": "essen", "inf": "essen", "prP": "du", "pr": "isst", "ptP": "er", "pt": "aß", "pfP": "er", "aux": ["hat"], "pf": "gegessen"}, {"id": "fahren", "inf": "fahren", "prP": "du", "pr": "fährst", "ptP": "sie", "pt": "fuhr", "pfP": "sie", "aux": ["ist"], "pf": "gefahren"}, {"id": "fallen", "inf": "fallen", "prP": "du", "pr": "fällst", "ptP": "er", "pt": "fiel", "pfP": "er", "aux": ["ist"], "pf": "gefallen"}, {"id": "fangen", "inf": "fangen", "prP": "du", "pr": "fängst", "ptP": "sie", "pt": "fing", "pfP": "sie", "aux": ["hat"], "pf": "gefangen"}, {"id": "fliehen", "inf": "fliehen", "prP": "du", "pr": "fliehst", "ptP": "er", "pt": "floh", "pfP": "er", "aux": ["ist"], "pf": "geflohen"}, {"id": "fließen", "inf": "fließen", "prP": "du", "pr": "fließt", "ptP": "es", "pt": "floss", "pfP": "es", "aux": ["ist"], "pf": "geflossen"}, {"id": "frieren", "inf": "frieren", "prP": "du", "pr": "frierst", "ptP": "er", "pt": "fror", "pfP": "er", "aux": ["hat"], "pf": "gefroren"}, {"id": "gehen", "inf": "gehen", "prP": "du", "pr": "gehst", "ptP": "sie", "pt": "ging", "pfP": "sie", "aux": ["ist"], "pf": "gegangen"}, {"id": "gelingen", "inf": "gelingen", "prP": "es", "pr": "gelingt", "ptP": "es", "pt": "gelang", "pfP": "es", "aux": ["ist"], "pf": "gelungen"}, {"id": "genießen", "inf": "genießen", "prP": "du", "pr": "genießt", "ptP": "sie", "pt": "genoss", "pfP": "sie", "aux": ["hat"], "pf": "genossen"}, {"id": "geschehen", "inf": "geschehen", "prP": "es", "pr": "geschieht", "ptP": "es", "pt": "geschah", "pfP": "es", "aux": ["ist"], "pf": "geschehen"}, {"id": "greifen", "inf": "greifen", "prP": "du", "pr": "greifst", "ptP": "sie", "pt": "griff", "pfP": "sie", "aux": ["hat"], "pf": "gegriffen"}, {"id": "halten", "inf": "halten", "prP": "du", "pr": "hältst", "ptP": "sie", "pt": "hielt", "pfP": "sie", "aux": ["hat"], "pf": "gehalten"}, {"id": "heben", "inf": "heben", "prP": "du", "pr": "hebst", "ptP": "er", "pt": "hob", "pfP": "er", "aux": ["hat"], "pf": "gehoben"}, {"id": "heißen", "inf": "heißen", "prP": "du", "pr": "heißt", "ptP": "sie", "pt": "hieß", "pfP": "sie", "aux": ["hat"], "pf": "geheißen"}, {"id": "helfen", "inf": "helfen", "prP": "du", "pr": "hilfst", "ptP": "er", "pt": "half", "pfP": "er", "aux": ["hat"], "pf": "geholfen"}, {"id": "kennen", "inf": "kennen", "prP": "du", "pr": "kennst", "ptP": "sie", "pt": "kannte", "pfP": "sie", "aux": ["hat"], "pf": "gekannt"}, {"id": "kommen", "inf": "kommen", "prP": "du", "pr": "kommst", "ptP": "sie", "pt": "kam", "pfP": "sie", "aux": ["ist"], "pf": "gekommen"}, {"id": "können", "inf": "können", "prP": "du", "pr": "kannst", "ptP": "er", "pt": "konnte", "pfP": "er", "aux": ["hat"], "pf": "gekonnt"}, {"id": "lassen", "inf": "lassen", "prP": "du", "pr": "lässt", "ptP": "sie", "pt": "ließ", "pfP": "sie", "aux": ["hat"], "pf": "gelassen"}, {"id": "laufen", "inf": "laufen", "prP": "du", "pr": "läufst", "ptP": "er", "pt": "lief", "pfP": "er", "aux": ["ist"], "pf": "gelaufen"}, {"id": "lesen", "inf": "lesen", "prP": "du", "pr": "liest", "ptP": "er", "pt": "las", "pfP": "er", "aux": ["hat"], "pf": "gelesen"}, {"id": "liegen", "inf": "liegen", "prP": "du", "pr": "liegst", "ptP": "er", "pt": "lag", "pfP": "er", "aux": ["hat"], "pf": "gelegen"}, {"id": "mögen", "inf": "mögen", "prP": "du", "pr": "magst", "ptP": "sie", "pt": "mochte", "pfP": "sie", "aux": ["hat"], "pf": "gemocht"}, {"id": "nehmen", "inf": "nehmen", "prP": "du", "pr": "nimmst", "ptP": "er", "pt": "nahm", "pfP": "er", "aux": ["hat"], "pf": "genommen"}, {"id": "raten", "inf": "raten", "prP": "du", "pr": "rätst", "ptP": "sie", "pt": "riet", "pfP": "sie", "aux": ["hat"], "pf": "geraten"}, {"id": "reiten", "inf": "reiten", "prP": "du", "pr": "reitest", "ptP": "er", "pt": "ritt", "pfP": "er", "aux": ["ist"], "pf": "geritten"}, {"id": "riechen", "inf": "riechen", "prP": "du", "pr": "riechst", "ptP": "er", "pt": "roch", "pfP": "er", "aux": ["hat"], "pf": "gerochen"}, {"id": "rufen", "inf": "rufen", "prP": "du", "pr": "rufst", "ptP": "er", "pt": "rief", "pfP": "er", "aux": ["hat"], "pf": "gerufen"}, {"id": "scheinen", "inf": "scheinen", "prP": "du", "pr": "scheinst", "ptP": "sie", "pt": "schien", "pfP": "sie", "aux": ["hat"], "pf": "geschienen"}, {"id": "schieben", "inf": "schieben", "prP": "du", "pr": "schiebst", "ptP": "sie", "pt": "schob", "pfP": "sie", "aux": ["hat"], "pf": "geschoben"}, {"id": "schlafen", "inf": "schlafen", "prP": "du", "pr": "schläfst", "ptP": "er", "pt": "schlief", "pfP": "er", "aux": ["hat"], "pf": "geschlafen"}, {"id": "schleichen", "inf": "schleichen", "prP": "du", "pr": "schleichst", "ptP": "er", "pt": "schlich", "pfP": "er", "aux": ["ist"], "pf": "geschlichen"}, {"id": "schließen", "inf": "schließen", "prP": "du", "pr": "schließt", "ptP": "sie", "pt": "schloss", "pfP": "sie", "aux": ["hat"], "pf": "geschlossen"}, {"id": "schneiden", "inf": "schneiden", "prP": "du", "pr": "schneidest", "ptP": "er", "pt": "schnitt", "pfP": "er", "aux": ["hat"], "pf": "geschnitten"}, {"id": "schreien", "inf": "schreien", "prP": "du", "pr": "schreist", "ptP": "er", "pt": "schrie", "pfP": "er", "aux": ["hat"], "pf": "geschrien"}, {"id": "schwimmen", "inf": "schwimmen", "prP": "du", "pr": "schwimmst", "ptP": "er", "pt": "schwamm", "pfP": "er", "aux": ["ist"], "pf": "geschwommen"}, {"id": "sehen", "inf": "sehen", "prP": "du", "pr": "siehst", "ptP": "sie", "pt": "sah", "pfP": "sie", "aux": ["hat"], "pf": "gesehen"}, {"id": "sein", "inf": "sein", "prP": "du", "pr": "bist", "ptP": "er", "pt": "war", "pfP": "er", "aux": ["ist"], "pf": "gewesen"}, {"id": "singen", "inf": "singen", "prP": "du", "pr": "singst", "ptP": "er", "pt": "sang", "pfP": "er", "aux": ["hat"], "pf": "gesungen"}, {"id": "sitzen", "inf": "sitzen", "prP": "du", "pr": "sitzt", "ptP": "sie", "pt": "saß", "pfP": "sie", "aux": ["ist", "hat"], "pf": "gesessen"}, {"id": "sprechen", "inf": "sprechen", "prP": "du", "pr": "sprichst", "ptP": "sie", "pt": "sprach", "pfP": "sie", "aux": ["hat"], "pf": "gesprochen"}, {"id": "stehen", "inf": "stehen", "prP": "du", "pr": "stehst", "ptP": "er", "pt": "stand", "pfP": "er", "aux": ["ist", "hat"], "pf": "gestanden"}, {"id": "stehlen", "inf": "stehlen", "prP": "du", "pr": "stiehlst", "ptP": "er", "pt": "stahl", "pfP": "er", "aux": ["hat"], "pf": "gestohlen"}, {"id": "steigen", "inf": "steigen", "prP": "du", "pr": "steigst", "ptP": "sie", "pt": "stieg", "pfP": "sie", "aux": ["ist"], "pf": "gestiegen"}, {"id": "stoßen", "inf": "stoßen", "prP": "du", "pr": "stößt", "ptP": "er", "pt": "stieß", "pfP": "er", "aux": ["hat"], "pf": "gestoßen"}, {"id": "streiten", "inf": "streiten", "prP": "du", "pr": "streitest", "ptP": "sie", "pt": "stritt", "pfP": "sie", "aux": ["hat"], "pf": "gestritten"}, {"id": "treffen", "inf": "treffen", "prP": "du", "pr": "triffst", "ptP": "sie", "pt": "traf", "pfP": "sie", "aux": ["hat"], "pf": "getroffen"}, {"id": "treten", "inf": "treten", "prP": "du", "pr": "trittst", "ptP": "sie", "pt": "trat", "pfP": "sie", "aux": ["hat"], "pf": "getreten"}, {"id": "tun", "inf": "tun", "prP": "du", "pr": "tust", "ptP": "sie", "pt": "tat", "pfP": "sie", "aux": ["hat"], "pf": "getan"}, {"id": "verbieten", "inf": "verbieten", "prP": "du", "pr": "verbietest", "ptP": "er", "pt": "verbot", "pfP": "er", "aux": ["hat"], "pf": "verboten"}, {"id": "vergessen", "inf": "vergessen", "prP": "du", "pr": "vergisst", "ptP": "sie", "pt": "vergaß", "pfP": "sie", "aux": ["hat"], "pf": "vergessen"}, {"id": "verlieren", "inf": "verlieren", "prP": "du", "pr": "verlierst", "ptP": "er", "pt": "verlor", "pfP": "er", "aux": ["hat"], "pf": "verloren"}, {"id": "verzeihen", "inf": "verzeihen", "prP": "du", "pr": "verzeihst", "ptP": "sie", "pt": "verzieh", "pfP": "sie", "aux": ["hat"], "pf": "verziehen"}, {"id": "wachsen", "inf": "wachsen", "prP": "du", "pr": "wächst", "ptP": "er", "pt": "wuchs", "pfP": "er", "aux": ["ist"], "pf": "gewachsen"}, {"id": "werden", "inf": "werden", "prP": "du", "pr": "wirst", "ptP": "sie", "pt": "wurde", "pfP": "sie", "aux": ["ist"], "pf": "geworden"}, {"id": "wissen", "inf": "wissen", "prP": "du", "pr": "weißt", "ptP": "sie", "pt": "wusste", "pfP": "sie", "aux": ["hat"], "pf": "gewusst"}, {"id": "wollen", "inf": "wollen", "prP": "du", "pr": "willst", "ptP": "sie", "pt": "wollte", "pfP": "sie", "aux": ["hat"], "pf": "gewollt"}, {"id": "ziehen", "inf": "ziehen", "prP": "du", "pr": "ziehst", "ptP": "er", "pt": "zog", "pfP": "er", "aux": ["hat"], "pf": "gezogen"}];
+const P = CONFIG.storagePrefix;
+const $ = id => document.getElementById(id);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const WEIGHT = {1: 4, 2: 2, 3: 1};
+const PRAISE = ['Super! 🎉', 'Klasse! ⭐', 'Richtig! 🙌', 'Stark! 💪', 'Genau! 🎯', 'Spitze! 🏆'];
+
+function load(k, d) { try { const v = localStorage.getItem(P + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} }
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+let prog = load('prog', {});          // id -> {box, right, wrong}
+let active = load('active', null);    // Liste aktiver ids
+if (!Array.isArray(active)) active = VERBS.map(v => v.id);
+let stats = load('stats', {stars: 0, day: '', today: 0, rounds: 0});
+let roundSize = load('roundSize', 10);
+function persist() { save('prog', prog); save('active', active); save('stats', stats); save('roundSize', roundSize); }
+function pg(id) { return prog[id] || (prog[id] = {box: 1, right: 0, wrong: 0}); }
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2600); }
+function ask(text) {
+  return new Promise(res => {
+    $('ask-text').textContent = text; $('ask').classList.remove('hidden');
+    const done = v => { $('ask').classList.add('hidden'); res(v); };
+    $('ask-yes').onclick = () => done(true); $('ask-no').onclick = () => done(false);
+  });
+}
+
+/* ---------- Vergleich ---------- */
+function norm(s) { return String(s || '').toLowerCase().replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function loose(s) { return norm(s).replace(/ß/g, 'ss').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u'); }
+const PRONS = ['du', 'er', 'sie', 'es', 'ich', 'wir', 'ihr'];
+function stripPron(s) { const p = s.split(' '); if (p.length > 1 && PRONS.includes(p[0])) p.shift(); return p.join(' '); }
+function checkForm(input, right) {
+  const a = stripPron(norm(input)), r = norm(right);
+  if (a === r) return 'ok';
+  if (a && loose(a) === loose(r)) return 'almost';
+  return 'wrong';
+}
+
+/* ---------- Runde ---------- */
+let queue = [], pos = 0, total = 0, cur = null, aux = null, wrongList = [], roundStars = 0, retried = new Set(), checked = false;
+function pick(n) {
+  const pool = VERBS.filter(v => active.includes(v.id));
+  const out = [];
+  const bag = pool.map(v => ({v, w: WEIGHT[pg(v.id).box] || 1}));
+  while (out.length < n && bag.length) {
+    let sum = bag.reduce((s, b) => s + b.w, 0), r = Math.random() * sum, i = 0;
+    for (; i < bag.length; i++) { r -= bag[i].w; if (r <= 0) break; }
+    out.push(bag.splice(Math.min(i, bag.length - 1), 1)[0].v);
+  }
+  return out;
+}
+function startRound() {
+  queue = pick(roundSize);
+  if (!queue.length) { toast('Bitte unter „Verben“ mindestens ein Verb anhaken.'); showTab('list'); return; }
+  pos = 0; total = queue.length; wrongList = []; roundStars = 0; retried = new Set();
+  $('start').classList.add('hidden'); $('done').classList.add('hidden'); $('quiz').classList.remove('hidden');
+  showVerb();
+}
+function setAux(a) { aux = a; $('aux-hat').classList.toggle('on', a === 'hat'); $('aux-ist').classList.toggle('on', a === 'ist'); }
+function showVerb() {
+  cur = queue[pos]; checked = false;
+  $('q-pos').textContent = retried.has(cur.id) && pos >= total ? 'Noch einmal 💪' : 'Verb ' + Math.min(pos + 1, total) + ' von ' + total;
+  $('q-bar').style.width = (Math.min(pos, total) / total * 100) + '%';
+  const b = pg(cur.id).box; $('q-box').textContent = b === 3 ? '🌳 sitzt sicher' : b === 2 ? '🌿 übt noch' : '🌱 neu';
+  $('q-inf').textContent = cur.inf;
+  $('p-pr').textContent = cur.prP; $('p-pt').textContent = cur.ptP; $('p-pf').textContent = cur.pfP;
+  ['pr', 'pt', 'pf'].forEach(k => { const i = $('a-' + k); i.value = ''; i.className = ''; i.disabled = false; $('f-' + k).className = 'fix hidden'; });
+  ['aux-hat', 'aux-ist'].forEach(id => { $(id).className = ''; $(id).disabled = false; });
+  setAux(null);
+  $('q-feedback').className = 'feedback hidden'; $('q-tip').className = 'tip hidden';
+  $('btn-check').classList.remove('hidden'); $('btn-next').classList.add('hidden');
+  setTimeout(() => $('a-pr').focus(), 50);
+}
+function showFix(k, res, right) {
+  const f = $('f-' + k), inp = $('a-' + k);
+  inp.classList.add(res === 'ok' ? 'good' : 'bad');
+  if (res !== 'ok') { f.className = 'fix'; f.textContent = 'Richtig: ' + right + (res === 'almost' ? '  (fast! achte auf ß/ss oder ä, ö, ü)' : ''); }
+}
+function check() {
+  if (checked) return;
+  // "hat gelaufen" o. Ä. direkt ins Feld getippt
+  let pf = stripPron(norm($('a-pf').value));
+  const m = pf.match(/^(hat|ist) (.+)$/);
+  if (m) { setAux(m[1]); pf = m[2]; }
+  if (!norm($('a-pr').value) && !norm($('a-pt').value) && !pf && !aux) { toast('Schreib zuerst die drei Formen hinein ✏️'); return; }
+  checked = true;
+  const rPr = checkForm($('a-pr').value, cur.pr);
+  const rPt = checkForm($('a-pt').value, cur.pt);
+  const rPfPart = checkForm(pf, cur.pf);
+  const auxOk = !!aux && cur.aux.includes(aux);
+  const rPf = rPfPart === 'ok' && auxOk ? 'ok' : (rPfPart === 'wrong' ? 'wrong' : (rPfPart === 'almost' ? 'almost' : 'wrong'));
+  ['pr', 'pt', 'pf'].forEach(k => $('a-' + k).disabled = true);
+  showFix('pr', rPr, cur.prP + ' ' + cur.pr);
+  showFix('pt', rPt, cur.ptP + ' ' + cur.pt);
+  const pfRight = cur.pfP + ' ' + cur.aux.join('/') + ' ' + cur.pf;
+  $('a-pf').classList.add(rPfPart === 'ok' ? 'good' : 'bad');
+  ['hat', 'ist'].forEach(a => { const b = $('aux-' + a); b.disabled = true; if (a === aux) b.classList.add(auxOk ? 'good' : 'bad'); else if (!aux && cur.aux.includes(a)) b.classList.add('good'); });
+  if (rPf !== 'ok') { const f = $('f-pf'); f.className = 'fix'; f.textContent = 'Richtig: ' + pfRight + (rPfPart === 'almost' ? '  (fast! achte auf ß/ss oder ä, ö, ü)' : (rPfPart === 'ok' && !auxOk ? '  (hier heißt es „' + cur.aux.join('“ oder „') + '“)' : '')); }
+  const allOk = rPr === 'ok' && rPt === 'ok' && rPf === 'ok';
+  const p = pg(cur.id);
+  const fb = $('q-feedback');
+  if (allOk) {
+    if (!retried.has(cur.id)) { p.box = Math.min(3, p.box + 1); }
+    p.right++;
+    stats.stars++; roundStars++;
+    if (stats.day !== today()) { stats.day = today(); stats.today = 0; }
+    stats.today++;
+    fb.className = 'feedback good'; fb.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] + '  +1 ⭐';
+  } else {
+    p.box = 1; p.wrong++;
+    const n = [rPr, rPt, rPf].filter(r => r === 'ok').length;
+    fb.className = 'feedback bad'; fb.textContent = n ? n + ' von 3 richtig – gleich nochmal! 💪' : 'Das ist knifflig! Schau dir die richtigen Formen an 👀';
+    if (!retried.has(cur.id)) { retried.add(cur.id); queue.push(cur); wrongList.push(cur); }
+    const tip = tipFor(cur, rPt, rPf, auxOk, rPfPart);
+    if (tip) { $('q-tip').className = 'tip'; $('q-tip').textContent = tip; }
+  }
+  persist(); updateHeader();
+  $('btn-check').classList.add('hidden'); $('btn-next').classList.remove('hidden');
+  $('btn-next').focus();
+}
+function tipFor(v, rPt, rPf, auxOk, rPfPart) {
+  const typed = norm($('a-pt').value);
+  if (rPt !== 'ok' && /te$/.test(typed) && !/te$/.test(v.pt)) return '💡 Knifflige Verben bekommen im Präteritum kein „-te“. Sie ändern ihren Vokal: ' + v.inf + ' → ' + v.pt + '.';
+  if (rPfPart === 'ok' && !auxOk) return v.aux.includes('ist') && !v.aux.includes('hat')
+    ? '💡 Bei Bewegung oder Veränderung (gehen, fahren, wachsen …) heißt es meistens „ist“.'
+    : '💡 Hier passt „hat“: ' + v.pfP + ' hat ' + v.pf + '.';
+  if (rPf !== 'ok' && /t$/.test(stripPron(norm($('a-pf').value))) && !/t$/.test(v.pf)) return '💡 Das Partizip endet bei vielen kniffligen Verben auf „-en“: ge…en, z. B. ' + v.pf + '.';
+  return '';
+}
+function next() {
+  pos++;
+  if (pos >= queue.length) return finish();
+  showVerb();
+}
+function finish() {
+  stats.rounds++; persist();
+  $('quiz').classList.add('hidden'); $('done').classList.remove('hidden');
+  const perfect = wrongList.length === 0;
+  $('d-emoji').textContent = perfect ? '🏆' : '🌟';
+  $('d-title').textContent = perfect ? 'Alles richtig – Wahnsinn!' : 'Runde geschafft!';
+  $('d-text').textContent = 'Du hast in dieser Runde ' + roundStars + ' ⭐ gesammelt.' + (perfect ? '' : ' Die kniffligen Verben kommen bald wieder dran.');
+  const t = $('d-wrong'); t.innerHTML = '';
+  wrongList.forEach(v => { const tr = el('tr'); [v.inf, v.prP + ' ' + v.pr, v.ptP + ' ' + v.pt, v.pfP + ' ' + v.aux.join('/') + ' ' + v.pf].forEach(x => tr.appendChild(el('td', '', x))); t.appendChild(tr); });
+  $('d-wrong-card').classList.toggle('hidden', perfect);
+  $('q-bar').style.width = '100%';
+}
+function quit() { $('quiz').classList.add('hidden'); $('done').classList.add('hidden'); $('start').classList.remove('hidden'); renderStart(); }
+
+/* ---------- Ansichten ---------- */
+function updateHeader() {
+  if (stats.day !== today()) { stats.day = today(); stats.today = 0; }
+  $('star-count').textContent = '⭐ ' + stats.stars;
+}
+function renderStart() {
+  updateHeader();
+  $('st-active').textContent = active.length;
+  $('st-sure').textContent = VERBS.filter(v => pg(v.id).box === 3).length;
+  $('st-today').textContent = stats.today;
+  document.querySelectorAll('#round-size button').forEach(b => b.classList.toggle('on', +b.dataset.n === roundSize));
+}
+function renderList() {
+  const q = norm($('search').value), box = $('list'); box.innerHTML = '';
+  VERBS.filter(v => !q || norm(v.inf).includes(q)).forEach(v => {
+    const on = active.includes(v.id), b = pg(v.id).box;
+    const it = el('div', 'list-item' + (on ? ' on' : ''));
+    it.appendChild(el('div', 'check', on ? '✓' : ''));
+    const m = el('div', 'li-main'); m.appendChild(el('div', 'li-inf', v.inf));
+    m.appendChild(el('div', 'li-forms', v.prP + ' ' + v.pr + ' · ' + v.ptP + ' ' + v.pt + ' · ' + v.pfP + ' ' + v.aux.join('/') + ' ' + v.pf));
+    it.appendChild(m);
+    it.appendChild(el('div', 'box', b === 3 ? '🌳' : b === 2 ? '🌿' : '🌱'));
+    it.onclick = () => { active = on ? active.filter(x => x !== v.id) : active.concat(v.id); persist(); renderList(); };
+    box.appendChild(it);
+  });
+}
+function renderMore() {
+  const n = VERBS.length, sure = VERBS.filter(v => pg(v.id).box === 3).length, mid = VERBS.filter(v => pg(v.id).box === 2).length;
+  $('more-stats').innerHTML = '';
+  ['⭐ Sterne gesamt: ' + stats.stars, '🏁 Runden: ' + stats.rounds, '🌳 sitzen sicher: ' + sure + ' von ' + n, '🌿 üben noch: ' + mid, '🌱 neu oder nochmal: ' + (n - sure - mid)]
+    .forEach(t => $('more-stats').appendChild(el('div', '', t)));
+  $('ver').textContent = CONFIG.version;
+}
+let currentTab = 'train';
+function showTab(t) {
+  currentTab = t;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  ['train', 'list', 'more'].forEach(x => $('view-' + x).classList.toggle('hidden', x !== t));
+  if (t === 'train' && !$('start').classList.contains('hidden')) renderStart();
+  if (t === 'list') renderList();
+  if (t === 'more') renderMore();
+}
+
+/* ---------- Updates ---------- */
+let swReg = null, updDismissed = false, updRequested = false, lastCheck = 0, updWorker = null;
+function setupUpdates() {
+  $('btn-check-update').onclick = () => checkUpdate(true);
+  $('upd-now').onclick = applyUpdate;
+  $('upd-later').onclick = () => { updDismissed = true; $('upd').classList.add('hidden'); };
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!updRequested) return; updRequested = false; location.reload(); });
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    swReg = reg;
+    if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting, false);
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing; if (!nw) return;
+      nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(nw, false); });
+    });
+    checkUpdate(false);
+  }).catch(() => {});
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - lastCheck > 30 * 60 * 1000) checkUpdate(false); });
+}
+async function checkUpdate(manual) {
+  lastCheck = Date.now();
+  if (!swReg) { if (manual) toast(navigator.onLine ? 'Update-Suche hier nicht möglich – bitte die installierte App verwenden.' : 'Keine Internetverbindung – bitte später noch einmal suchen.'); return; }
+  if (manual && swReg.waiting) { showUpdate(swReg.waiting, true); return; }
+  try { await swReg.update(); } catch (e) { if (manual) toast('Keine Verbindung – bitte später noch einmal versuchen.'); return; }
+  if (!manual) return;
+  if (swReg.waiting) { showUpdate(swReg.waiting, true); return; }
+  if (swReg.installing) { toast('Neue Version wird geladen …'); updDismissed = false; return; }
+  toast('Aktuelle Version ' + CONFIG.version + ' – alles auf dem neuesten Stand ✔');
+}
+async function showUpdate(worker, force) {
+  updWorker = worker;
+  if (updDismissed && !force) return;
+  let info = null;
+  try { const r = await fetch('version.json', {cache: 'no-store'}); if (r.ok) info = await r.json(); } catch (e) {}
+  $('upd-title').textContent = 'Neue Version verfügbar' + (info && info.version ? ' (' + info.version + ')' : '');
+  const ul = $('upd-list'); ul.innerHTML = '';
+  ((info && Array.isArray(info.neu)) ? info.neu : []).forEach(t => ul.appendChild(el('li', '', String(t))));
+  ul.classList.toggle('hidden', !ul.children.length);
+  $('upd').classList.remove('hidden');
+}
+function applyUpdate() {
+  const w = updWorker || (swReg && swReg.waiting);
+  $('upd-now').disabled = true; $('upd-now').textContent = 'Wird aktualisiert …';
+  if (!w) { location.reload(); return; }
+  updRequested = true; w.postMessage('SKIP_WAITING');
+  setTimeout(() => { if (updRequested) location.reload(); }, 4000);
+}
+
+/* ---------- Start ---------- */
+let lastFocus = null;
+function bind() {
+  document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  document.querySelectorAll('#round-size button').forEach(b => b.onclick = () => { roundSize = +b.dataset.n; persist(); renderStart(); });
+  $('btn-start').onclick = startRound;
+  $('btn-again').onclick = startRound;
+  $('btn-check').onclick = check;
+  $('btn-next').onclick = next;
+  $('btn-quit').onclick = quit;
+  $('aux-hat').onclick = () => { setAux('hat'); $('a-pf').focus(); };
+  $('aux-ist').onclick = () => { setAux('ist'); $('a-pf').focus(); };
+  ['a-pr', 'a-pt', 'a-pf'].forEach(id => $(id).addEventListener('focus', () => lastFocus = $(id)));
+  $('btn-sz').onmousedown = e => e.preventDefault();
+  $('btn-sz').onclick = () => {
+    const i = lastFocus || $('a-pr'); if (i.disabled) return;
+    const s = i.selectionStart ?? i.value.length, e = i.selectionEnd ?? i.value.length;
+    i.value = i.value.slice(0, s) + 'ß' + i.value.slice(e); i.focus(); i.setSelectionRange(s + 1, s + 1);
+  };
+  $('a-pr').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('a-pt').focus(); } };
+  $('a-pt').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('a-pf').focus(); } };
+  $('a-pf').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+  $('search').oninput = renderList;
+  $('all-on').onclick = () => { active = VERBS.map(v => v.id); persist(); renderList(); };
+  $('all-off').onclick = () => { active = []; persist(); renderList(); };
+  $('btn-reset').onclick = async () => {
+    if (!await ask('Alle Sterne und den Lernstand wirklich löschen? Die Verbenliste bleibt.')) return;
+    prog = {}; stats = {stars: 0, day: today(), today: 0, rounds: 0}; persist(); renderMore(); updateHeader(); toast('Lernstand zurückgesetzt');
+  };
+}
+bind(); renderStart(); setupUpdates();
+</script>
+</body>
+</html>
